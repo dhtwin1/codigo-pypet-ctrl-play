@@ -1,5 +1,3 @@
-
-
 class Pet:
     def __init__(self, nome, especie):
             self.nome = nome
@@ -80,10 +78,10 @@ while True:
 
 
     elif opcao == "5":
-        animal.sair()
+        print("saindo...")
         break
 
 
     if not animal.verificar_estado():
-        print("O Pet morreu :/")
+        print("Chloe morreu :/")
         break
