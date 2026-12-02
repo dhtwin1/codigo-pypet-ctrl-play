@@ -1,3 +1,7 @@
+import json
+import time
+import cv2
+
 class Pet:
     def __init__(self, nome, especie):
             self.nome = nome
@@ -5,6 +9,10 @@ class Pet:
             self.fome = 50
             self.felicidade = 50
             self.energia = 50
+            self.nascimento = time.time()
+            self.vida_maxima = 10
+            self.ultimo_update = time.time()
+            self.morto = False
     def alimentar(self):
         self.fome -= 10
         self.felicidade += 5
@@ -40,6 +48,26 @@ class Pet:
         print("A fome de", self.nome, "é de: ", self.fome) 
         print("A felicidade de", self.nome, "é de: ", self.felicidade)
         print("A energia de", self.nome, "é de: ", self.energia)
+    def calcular_idade(self):
+        segundos_vividos = time.time() - self.nascimento  #Pense: Como calcular o tempo de vida do pet?
+        minutos = int(segundos_vividos // 60)  # Conversão para minutos
+        return minutos    #Qual variável essa função deve retornar? 
+    
+    def passar_tempo(self):
+        agora = time.time()    #Como pegar o tempo atual mesmo?
+
+
+        minutos = int((agora - self.ultimo_update) // 60)
+
+
+        if minutos > 0:
+            self.fome = max(self.fome + minutos * 5, 100)   #min ou max? 
+            self.felicidade = min(self.felicidade - minutos * 3, 0) #min ou max?
+            self.energia = min(self.energia - minutos * 2, 0)   # min ou max? 
+
+
+            self.ultimo_update = ________ # Quando foi o último update? Alguma variável informa isso?
+
 
 animal = Pet("Chloe", "Cachorro")
 
@@ -85,3 +113,4 @@ while True:
     if not animal.verificar_estado():
         print("Chloe morreu :/")
         break
+
